@@ -244,6 +244,8 @@ function iptal(id) { if (confirm('Cancel this booking?')) { yaz(oku().filter(r =
   yaz(l);
 })();
 ciz();
+if (location.hash === '#dashboard') sekme('p');
+if (location.hash === '#pick') { sec.h = 0; sec.g = gunKey(gunListe().find(d => !AYAR.kapaliGunler.includes(d.getDay()) && gunKey(d) !== gunKey(new Date()))); ciz(); }
 </script>
 </body>
 </html>
