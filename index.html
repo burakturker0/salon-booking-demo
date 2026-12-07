@@ -53,7 +53,7 @@ label{display:block;font-size:13px;font-weight:500;color:var(--soft);margin:12px
 input,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:#fffdfb;color:var(--ink)}
 input:focus,select:focus{outline:2px solid var(--blush);border-color:var(--rose)}
 .panel .btn{width:100%;margin-top:18px}
-.note{font-size:12px;color:var(--soft);margin-top:10px;text-align:center}
+.hero .note{font-size:12px;max-width:none;margin-bottom:0;color:var(--soft);margin-top:10px;text-align:center}
 
 section{padding:78px 0}
 .head{max-width:620px;margin-bottom:40px}
@@ -138,7 +138,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
     <form class="panel" id="randevu" onsubmit="return gonder(event)">
       <h3>Quick request</h3>
-      <p class="s">Fill this in and your WhatsApp message is written for you.</p>
+      <p class="s">Tell us what you need and see the free times.</p>
       <label for="ad">Your name</label>
       <input id="ad" required placeholder="First and last name" autocomplete="name">
       <label for="hizmet">Service</label>
@@ -152,8 +152,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       </select>
       <label for="gun">Preferred day</label>
       <input id="gun" type="date">
-      <button class="btn btn-p" type="submit">Send on WhatsApp</button>
-      <p class="note">The message goes from your phone to the salon's WhatsApp.</p>
+      <button class="btn btn-p" type="submit">See free times</button>
+      <p class="note">No account or app needed.</p>
     </form>
   </div>
 </section>
@@ -261,16 +261,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 <a class="float" href="booking.html" aria-label="Book online">Book online</a>
 
 <script>
-function gonder(e){
-  e.preventDefault();
-  var ad=document.getElementById('ad').value.trim();
-  var h=document.getElementById('hizmet').value;
-  var g=document.getElementById('gun').value;
-  var gun=g?new Date(g+'T12:00').toLocaleDateString('en-US',{day:'numeric',month:'long',weekday:'long'}):'';
-  var m='Hi, this is '+ad+'. I would like to book: '+h+'.'+(gun?' Preferred day: '+gun+'.':'');
-  window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank');
-  return false;
-}
+function gonder(e){ e.preventDefault(); location.href='booking.html'; return false; }
 </script>
 </body>
 </html>
