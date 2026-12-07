@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Book online</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6f1;--ink:#2b2024;--soft:#6d5c61;--main:#b0566b;--main-d:#8f3f54;--card:#fff;--line:#eadfd6;--tint:#f4e4e1;--ok:#2e8b57;--no:#b23b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.draft{background:var(--ink);color:#f3e9e4;font-size:12.5px;text-align:center;padding:7px 14px}
+.top{max-width:720px;margin:0 auto;padding:18px 18px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top a{font-family:"Cormorant Garamond",serif;font-size:24px;color:inherit;text-decoration:none}
+.tabs{display:flex;background:var(--tint);border-radius:999px;padding:4px}
+.tabs button{padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--soft)}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+main{max-width:720px;margin:0 auto;padding:18px 18px 60px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:14px}
+h1{font-family:"Cormorant Garamond",serif;font-size:34px;line-height:1.1;margin-bottom:4px}
+h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--main);margin-bottom:12px}
+.sub{color:var(--soft);font-size:15px}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pick{border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;text-align:left;background:#fffdfb;transition:.15s}
+.pick b{display:block;font-size:15px;font-weight:600}
+.pick small{color:var(--soft);font-size:13px}
+.pick.on{border-color:var(--main);background:var(--tint)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.day{flex:0 0 62px;border:1.5px solid var(--line);border-radius:14px;padding:9px 0;text-align:center;background:#fffdfb}
+.day small{display:block;font-size:12px;color:var(--soft)}
+.day b{font-size:19px}
+.day.on{border-color:var(--main);background:var(--main);color:#fff}
+.day.on small{color:#fbe6ea}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.slot{border:1.5px solid var(--line);border-radius:12px;padding:10px 0;font-weight:500;background:#fffdfb}
+.slot.on{border-color:var(--main);background:var(--main);color:#fff}
+.slot:disabled{background:#f1ebe6;color:#b9aca6;text-decoration:line-through;cursor:not-allowed}
+label{display:block;font-size:13px;font-weight:500;color:var(--soft);margin:10px 0 5px}
+input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fffdfb}
+input:focus{outline:2px solid var(--tint);border-color:var(--main)}
+.go{width:100%;margin-top:16px;padding:15px;border-radius:999px;background:var(--main);color:#fff;font-weight:600;font-size:16px}
+.go:hover{background:var(--main-d)}
+.go:disabled{background:#d8c9c4;cursor:not-allowed}
+.ghost{width:100%;margin-top:10px;padding:13px;border-radius:999px;border:1.5px solid var(--ink);font-weight:600;display:block;text-align:center;text-decoration:none;color:var(--ink)}
+.done{text-align:center;padding:14px 0}
+.tick{width:64px;height:64px;border-radius:50%;background:#e3f3ea;color:var(--ok);display:grid;place-items:center;font-size:32px;margin:0 auto 14px}
+.sum{background:var(--tint);border-radius:14px;padding:14px;margin:16px 0;font-size:15px;text-align:left}
+.sum div{display:flex;justify-content:space-between;padding:3px 0}
+.sum span{color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--tint);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;font-weight:600}
+.stat span{font-size:12.5px;color:var(--soft)}
+.ap{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.ap:last-child{border:0}
+.ap time{font-weight:600;font-size:15px;min-width:74px}
+.ap .who{flex:1;min-width:0}
+.ap .who b{display:block;font-size:15px}
+.ap .who small{color:var(--soft);font-size:13px}
+.tag{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:#fdf0d6;color:#8a6212}
+.tag.ok{background:#e3f3ea;color:var(--ok)}
+.acts{display:flex;gap:6px}
+.acts button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);font-size:15px}
+.acts .y{color:var(--ok)}.acts .n{color:var(--no)}
+.empty{color:var(--soft);text-align:center;padding:26px 0;font-size:15px}
+.hint{font-size:12.5px;color:var(--soft);margin-top:14px;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="draft">Working demo · Bookings are saved only in this browser. Try both tabs.</div>
+<div class="top">
+  <a href="index.html" id="marka"></a>
+  <div class="tabs">
+    <button id="tM" class="on" onclick="sekme('m')">Client</button>
+    <button id="tP" onclick="sekme('p')">Salon dashboard</button>
+  </div>
+</div>
+
+<main>
+  <!-- CLIENT -->
+  <div id="musteri">
+    <div id="akis">
+      <div class="box">
+        <h1>Book online</h1>
+        <p class="sub">Choose a service, a day and a time. That is all.</p>
+      </div>
+      <div class="box"><h2>1 · Service</h2><div class="svc" id="hizmetler"></div></div>
+      <div class="box"><h2>2 · Day</h2><div class="days" id="gunler"></div></div>
+      <div class="box"><h2>3 · Time</h2><div class="slots" id="saatler"></div></div>
+      <div class="box">
+        <h2>4 · Your details</h2>
+        <label for="ad">Full name</label><input id="ad" autocomplete="name" oninput="kontrol()">
+        <label for="tel">Phone</label><input id="tel" type="tel" inputmode="tel" placeholder="(555) 010-0000" autocomplete="tel" oninput="kontrol()">
+        <button class="go" id="onay" disabled onclick="kaydet()">Book appointment</button>
+      </div>
+    </div>
+    <div class="box done" id="tamam" hidden>
+      <div class="tick">✓</div>
+      <h1>Request received</h1>
+      <p class="sub">It is final once the salon confirms it.</p>
+      <div class="sum" id="ozet"></div>
+      <a class="ghost" id="wa" target="_blank" rel="noopener">Also send on WhatsApp</a>
+      <button class="go" onclick="yeni()">Book another</button>
+    </div>
+  </div>
+
+  <!-- PANEL -->
+  <div id="panel" hidden>
+    <div class="box">
+      <h1>Appointment book</h1>
+      <p class="sub">Pick a day, then confirm, cancel or add a booking by hand.</p>
+    </div>
+    <div class="box"><div class="stats" id="sayilar"></div></div>
+    <div class="box"><h2>Day</h2><div class="days" id="pGunler"></div></div>
+    <div class="box"><h2 id="pBaslik"></h2><div id="liste"></div>
+      <button class="ghost" onclick="sekme('m')">+ Add a booking by hand</button>
+      <p class="hint">Clients who call can be added here too.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+/* ---- Only this block changes per business ---- */
+const AYAR = {
+  ad: 'Maison Aurelia',
+  whatsapp: '',
+  acilis: '10:00', kapanis: '19:00',
+  aralik: 30,                 // dakika
+  kapaliGunler: [1],           // 0=Pazar ... 6=Cumartesi
+  ileriGun: 14,
+  hizmetler: [
+    { ad: 'Signature facial', dk: 60 },
+    { ad: 'Skin consultation', dk: 30 },
+    { ad: 'Laser hair removal', dk: 60 },
+    { ad: 'Brows and lashes', dk: 30 },
+    { ad: 'Manicure and pedicure', dk: 60 },
+    { ad: 'Body treatment', dk: 90 },
+  ],
+};
+/* --------------------------------------------------- */
+const KEY = 'randevu:' + AYAR.ad;
+const $ = id => document.getElementById(id);
+const oku = () => JSON.parse(localStorage.getItem(KEY) || '[]');
+const yaz = l => localStorage.setItem(KEY, JSON.stringify(l));
+const dk = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const saat = d => { const h = Math.floor(d / 60), m = d % 60; return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM'); };
+const gunKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const gunAd = k => new Date(k + 'T12:00').toLocaleDateString('en-US', { day: 'numeric', month: 'long', weekday: 'long' });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+let sec = { h: null, g: null, s: null }, pGun = null, son = null;
+$('marka').textContent = AYAR.ad;
+document.title = AYAR.ad + ' · Book online';
+
+function gunListe() {
+  const out = [], b = new Date();
+  for (let i = 0; i < AYAR.ileriGun; i++) { const d = new Date(b); d.setDate(b.getDate() + i); out.push(d); }
+  return out;
+}
+function gunCiz(hedef, secili, fn) {
+  $(hedef).innerHTML = gunListe().map(d => {
+    const k = gunKey(d), kapali = AYAR.kapaliGunler.includes(d.getDay());
+    return `<button class="day ${k === secili ? 'on' : ''}" ${kapali ? 'disabled' : ''} onclick="${fn}('${k}')">
+      <small>${d.toLocaleDateString('en-US', { weekday: 'short' })}</small><b>${d.getDate()}</b>
+      <small>${d.toLocaleDateString('en-US', { month: 'short' })}</small></button>`;
+  }).join('');
+}
+function dolu(g, bas, sure) {
+  return oku().some(r => r.gun === g && bas < r.bas + r.dk && bas + sure > r.bas);
+}
+function ciz() {
+  $('hizmetler').innerHTML = AYAR.hizmetler.map((h, i) =>
+    `<button class="pick ${sec.h === i ? 'on' : ''}" onclick="hSec(${i})"><b>${esc(h.ad)}</b><small>${h.dk} min</small></button>`).join('');
+  gunCiz('gunler', sec.g, 'gSec');
+  const el = $('saatler');
+  if (sec.h === null || !sec.g) { el.innerHTML = '<p class="empty" style="grid-column:1/-1">Choose a service and a day first.</p>'; kontrol(); return; }
+  const sure = AYAR.hizmetler[sec.h].dk, simdi = new Date(), bugun = sec.g === gunKey(simdi);
+  const esik = simdi.getHours() * 60 + simdi.getMinutes() + 30;
+  let html = '', bos = 0;
+  for (let t = dk(AYAR.acilis); t + sure <= dk(AYAR.kapanis); t += AYAR.aralik) {
+    const kap = dolu(sec.g, t, sure) || (bugun && t < esik);
+    if (!kap) bos++;
+    html += `<button class="slot ${sec.s === t ? 'on' : ''}" ${kap ? 'disabled' : ''} onclick="sSec(${t})">${saat(t)}</button>`;
+  }
+  el.innerHTML = bos ? html : '<p class="empty" style="grid-column:1/-1">No free times left on this day.</p>';
+  kontrol();
+}
+function hSec(i) { sec.h = i; sec.s = null; ciz(); }
+function gSec(k) { sec.g = k; sec.s = null; ciz(); }
+function sSec(t) { sec.s = t; ciz(); }
+function kontrol() {
+  const tel = $('tel').value.replace(/\D/g, '');
+  $('onay').disabled = !(sec.h !== null && sec.g && sec.s !== null && $('ad').value.trim().length > 1 && tel.length >= 10);
+}
+function kaydet() {
+  const h = AYAR.hizmetler[sec.h];
+  if (dolu(sec.g, sec.s, h.dk)) { sec.s = null; ciz(); return; }
+  son = { id: Date.now(), gun: sec.g, bas: sec.s, dk: h.dk, hizmet: h.ad, ad: $('ad').value.trim(), tel: $('tel').value.trim(), onay: false };
+  yaz([...oku(), son]);
+  $('ozet').innerHTML = `<div><span>Service</span><b>${esc(son.hizmet)}</b></div><div><span>Day</span><b>${gunAd(son.gun)}</b></div><div><span>Time</span><b>${saat(son.bas)}</b></div>`;
+  $('wa').href = 'https://wa.me/' + AYAR.whatsapp + '?text=' + encodeURIComponent(
+    `Hi, this is ${son.ad}. I just booked ${son.hizmet} on ${gunAd(son.gun)} at ${saat(son.bas)}.`);
+  $('wa').hidden = !AYAR.whatsapp; $('akis').hidden = true; $('tamam').hidden = false; scrollTo(0, 0);
+}
+function yeni() {
+  sec = { h: null, g: null, s: null }; $('ad').value = ''; $('tel').value = '';
+  $('akis').hidden = false; $('tamam').hidden = true; ciz();
+}
+function sekme(x) {
+  $('musteri').hidden = x !== 'm'; $('panel').hidden = x !== 'p';
+  $('tM').className = x === 'm' ? 'on' : ''; $('tP').className = x === 'p' ? 'on' : '';
+  if (x === 'p') pCiz(); else yeni();
+}
+function pSec(k) { pGun = k; pCiz(); }
+function pCiz() {
+  if (!pGun) pGun = gunKey(gunListe().find(d => !AYAR.kapaliGunler.includes(d.getDay())));
+  const l = oku(), bugun = gunKey(new Date());
+  $('sayilar').innerHTML =
+    `<div class="stat"><b>${l.filter(r => r.gun === bugun).length}</b><span>today</span></div>
+     <div class="stat"><b>${l.filter(r => r.gun >= bugun).length}</b><span>upcoming</span></div>
+     <div class="stat"><b>${l.filter(r => r.gun >= bugun && !r.onay).length}</b><span>to confirm</span></div>`;
+  gunCiz('pGunler', pGun, 'pSec');
+  $('pBaslik').textContent = gunAd(pGun);
+  const g = l.filter(r => r.gun === pGun).sort((a, b) => a.bas - b.bas);
+  $('liste').innerHTML = g.length ? g.map(r =>
+    `<div class="ap"><time>${saat(r.bas)}</time>
+      <div class="who"><b>${esc(r.ad)}</b><small>${esc(r.hizmet)} · ${r.dk} min · ${esc(r.tel)}</small></div>
+      <span class="tag ${r.onay ? 'ok' : ''}">${r.onay ? 'Confirmed' : 'Pending'}</span>
+      <div class="acts">${r.onay ? '' : `<button class="y" title="Confirm" onclick="onayla(${r.id})">✓</button>`}<button class="n" title="Cancel" onclick="iptal(${r.id})">✕</button></div>
+    </div>`).join('') : '<p class="empty">No bookings on this day.</p>';
+}
+function onayla(id) { yaz(oku().map(r => r.id === id ? { ...r, onay: true } : r)); pCiz(); }
+function iptal(id) { if (confirm('Cancel this booking?')) { yaz(oku().filter(r => r.id !== id)); pCiz(); } }
+(function tohum() {
+  if (localStorage.getItem(KEY)) return;
+  const ornek = [['Emma Clarke', 'Signature facial', 60, 600, true], ['Sofia Bennett', 'Brows and lashes', 30, 690, true],
+    ['Maya Patel', 'Manicure and pedicure', 60, 780, false], ['Hannah Lee', 'Laser hair removal', 60, 900, true], ['Olivia Reed', 'Skin consultation', 30, 1020, false]];
+  const acik = gunListe().filter(d => !AYAR.kapaliGunler.includes(d.getDay())).slice(0, 3), l = [];
+  acik.forEach((d, gi) => ornek.forEach((o, i) => { if ((i + gi) % 3 !== 2 || gi === 0) l.push({ id: gi * 100 + i + 1, gun: gunKey(d), bas: o[3], dk: o[2], hizmet: o[1], ad: o[0], tel: '(555) 010-01' + (40 + i), onay: o[4] }); }));
+  yaz(l);
+})();
+ciz();
+</script>
+</body>
+</html>
